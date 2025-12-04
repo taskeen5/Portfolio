@@ -1,38 +1,70 @@
-.App {
-  text-align: center;
-}
-
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
+body {
+  margin: 0;
+  padding: 0;
+  overflow-y: scroll;
+  font-family: "Poppins", sans-serif;
+  background: #0a0f1f;
   color: white;
 }
 
-.App-link {
-  color: #61dafb;
+.slides-container {
+  height: 100vh;
+  scroll-snap-type: y mandatory;
+  overflow-y: scroll;
+  scrollbar-width: none;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+.slide {
+  height: 100vh;
+  scroll-snap-align: start;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px;
+  background-size: cover;
+  background-position: center;
+}
+
+/* TECH BACKGROUND (gradient + grid) */
+.slide::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom right, #0d0f22, #1a2340);
+  opacity: 0.8;
+  pointer-events: none;
+}
+
+#home {
+  background-image: url("https://images.unsplash.com/photo-1535223289827-42f1e9919769");
+}
+
+#about {
+  background-image: url("https://images.unsplash.com/photo-1555949963-aa79dcee981c");
+}
+
+#projects {
+  background-image: url("https://images.unsplash.com/photo-1518770660439-4636190af475");
+}
+
+#contact {
+  background-image: url("https://images.unsplash.com/photo-1557804506-669a67965ba0");
+}
+
+/* Side Arrow */
+.side-arrow {
+  position: fixed;
+  right: 30px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 45px;
+  cursor: pointer;
+  z-index: 20;
+  color: #00eaff;
+  text-shadow: 0 0 10px #00eaff;
+  transition: 0.2s;
+}
+
+.side-arrow:hover {
+  transform: translateY(-50%) scale(1.2);
 }
